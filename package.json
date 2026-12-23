@@ -1,0 +1,7 @@
+{
+  "name": "dsh-update-indicator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A DSH Web UI indicator for newer releases on npm's latest channel.",
+  "license": "MIT"
+}
