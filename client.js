@@ -109,6 +109,51 @@
     'settings.npmAria': 'Open the @deepseek-ai/dsh package on npm in a new tab',
   }
 
+  const ru = {
+    'action.aria': '{status}. Текущая версия {current}, последняя {latest}. Открыть подробности обновления.',
+    'action.label': 'Статус обновления',
+    'action.updateAvailable': 'Доступно обновление',
+    'action.upToDate': 'Обновлений нет',
+    'action.checking': 'Проверка…',
+    'action.error': 'Ошибка проверки',
+    'action.unknown': 'Статус недоступен',
+    'dialog.title': 'Статус обновлений DSH',
+    'dialog.close': 'Закрыть',
+    'dialog.current': 'Текущая версия',
+    'dialog.latest': 'Последняя версия',
+    'dialog.checked': 'Последняя проверка',
+    'dialog.never': 'Никогда',
+    'dialog.unknown': 'Неизвестно',
+    'dialog.guidanceTitle': 'Ручное обновление',
+    'dialog.guidance': 'Обновите DSH вручную через npm, затем самостоятельно перезапустите его. Этот плагин ничего не скачивает, не устанавливает и не перезапускает.',
+    'dialog.commandIntro': 'Если DSH установлен глобально через npm, выполните:',
+    'dialog.command': 'npm install -g @deepseek-ai/dsh@latest',
+    'dialog.npmLink': 'Открыть @deepseek-ai/dsh на npm',
+    'dialog.npmLinkAria': 'Открыть пакет @deepseek-ai/dsh на npm в новой вкладке',
+    'dialog.stale': 'Последняя успешная проверка была более 24 часов назад.',
+    'dialog.checkNow': 'Проверить сейчас',
+    'dialog.checking': 'Проверка…',
+    'dialog.partialError': 'Последняя проверка не удалась; показан результат предыдущей успешной проверки.',
+    'status.updateAvailable': 'В npm latest доступна более новая версия DSH.',
+    'status.upToDate': 'Установленная версия DSH соответствует npm latest.',
+    'status.checking': 'Проверка npm latest…',
+    'status.error': 'Не удалось проверить npm latest.',
+    'status.unknown': 'Версия установленного DSH недоступна, поэтому статус обновления определить нельзя.',
+    'error.network': 'Сетевая ошибка при обращении к npm registry.',
+    'error.timeout': 'npm registry не ответил вовремя.',
+    'error.http': 'npm registry вернул HTTP {status}.',
+    'error.invalid': 'npm registry вернул неожиданный ответ.',
+    'settings.title': 'Обновления DSH',
+    'settings.description': 'Проверяет npm latest на наличие более новой версии DSH. Этот плагин никогда не скачивает обновления, не обновляет и не перезапускает DSH.',
+    'settings.current': 'Текущая версия',
+    'settings.latest': 'Последняя версия',
+    'settings.checked': 'Последняя проверка',
+    'settings.checkNow': 'Проверить сейчас',
+    'settings.checking': 'Проверка…',
+    'settings.npm': 'Открыть на npm',
+    'settings.npmAria': 'Открыть пакет @deepseek-ai/dsh на npm в новой вкладке',
+  }
+
   const STYLES = `
 .dui-sidebar-action{width:100%;min-width:0}
 .dui-sidebar-button{display:flex;align-items:center;gap:var(--dsh-sidebar-label-gap,6px);width:100%;height:42px;box-sizing:border-box;margin:0;padding:0 calc(var(--dsh-sidebar-row-padding,12px) - var(--dsh-sidebar-paint-inset,3px));border:0;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent;border-radius:var(--dsw-radius-md,8px);background:transparent;background-clip:padding-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:22px;text-align:left;cursor:pointer;overflow:hidden}
@@ -341,6 +386,7 @@
   function resolvePluginLocale(activeLocale) {
     const normalized = typeof activeLocale === 'string' ? activeLocale.trim().toLowerCase() : ''
     if (normalized === 'zh' || normalized.startsWith('zh-')) return 'zh'
+    if (normalized === 'ru' || normalized.startsWith('ru-')) return 'ru'
     return 'en'
   }
 
@@ -812,7 +858,7 @@
         removeStyles()
       }
     }, 'dsh-update-indicator: polling and styles')
-    ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en }), 'dsh-update-indicator: dictionaries')
+    ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en, ru }), 'dsh-update-indicator: dictionaries')
     ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
       name: 'sidebar.footer.action',
       id: PACKAGE_NAME,
@@ -862,6 +908,7 @@
           REQUEST_TIMEOUT_MS,
           zh,
           en,
+          ru,
           parseSemver,
           compareSemver,
           classifyUpdate,

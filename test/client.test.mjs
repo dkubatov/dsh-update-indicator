@@ -365,22 +365,26 @@ test('details store returns an identity-stable snapshot for useSyncExternalStore
   assert.equal(store.getSnapshot(), second)
 })
 
-test('locale dictionaries have identical keys and include English and Chinese copy', () => {
+test('locale dictionaries have identical keys and include English, Russian, and Chinese copy', () => {
   const enKeys = Object.keys(internals.en).sort()
   assert.deepEqual(Object.keys(internals.zh).sort(), enKeys)
+  assert.deepEqual(Object.keys(internals.ru).sort(), enKeys)
   assert.match(internals.en['action.updateAvailable'], /Update available/)
   assert.match(internals.zh['action.updateAvailable'], /可用更新/)
+  assert.match(internals.ru['action.updateAvailable'], /обновление/i)
   assert.match(internals.en['dialog.guidance'], /never downloads/i)
   assert.match(internals.zh['dialog.guidance'], /不会下载/)
+  assert.match(internals.ru['dialog.guidance'], /не скачивает/i)
 })
 
-test('plugin locale follows Chinese interface language and defaults to English', () => {
+test('plugin locale follows Chinese and Russian interface languages and defaults to English', () => {
   assert.equal(internals.resolvePluginLocale('zh'), 'zh')
   assert.equal(internals.resolvePluginLocale('zh-CN'), 'zh')
   assert.equal(internals.resolvePluginLocale('ZH-Hans'), 'zh')
+  assert.equal(internals.resolvePluginLocale('ru'), 'ru')
+  assert.equal(internals.resolvePluginLocale('ru-RU'), 'ru')
   assert.equal(internals.resolvePluginLocale('en'), 'en')
   assert.equal(internals.resolvePluginLocale('en-US'), 'en')
-  assert.equal(internals.resolvePluginLocale('ru'), 'en')
   assert.equal(internals.resolvePluginLocale('ja'), 'en')
   assert.equal(internals.resolvePluginLocale(''), 'en')
   assert.equal(internals.resolvePluginLocale(undefined), 'en')

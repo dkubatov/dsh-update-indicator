@@ -18,10 +18,11 @@ legacy `settings.general.item` slot. The sidebar action is registered in
 
 ## Localization
 
-The plugin ships English and Chinese UI dictionaries. It follows the active
-DSH interface language: a Chinese interface uses Chinese, and every other
-interface language uses English. Date formatting follows the same selection.
-The plugin metadata resources are `locale/en.json` and `locale/zh.json`.
+The plugin ships English, Russian, and Chinese UI dictionaries. It follows the
+active DSH interface language: a Chinese interface uses Chinese, a Russian
+interface uses Russian, and every other interface language uses English. Date
+formatting follows the same selection. The plugin metadata resources are
+`locale/en.json`, `locale/ru.json`, and `locale/zh.json`.
 
 The details dialog shows the same state, the npm link for
 `@deepseek-ai/dsh`, a **Check now** action, and the manual update command.

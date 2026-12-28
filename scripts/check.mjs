@@ -41,6 +41,7 @@ const requiredFiles = [
   'docs/USAGE.md',
   'docs/CI.md',
   'locale/en.json',
+  'locale/ru.json',
   'locale/zh.json',
 ]
 for (const path of requiredFiles) assert.ok(exists(path), `missing ${path}`)
@@ -51,7 +52,7 @@ assert.match(patch, /id:\s*dsh-update-indicator/)
 assert.match(patch, /name:\s*dsh-update-indicator/)
 assert.equal((patch.match(/name:/g) ?? []).length, 1, 'patch must register only this plugin')
 
-for (const locale of ['en', 'zh']) {
+for (const locale of ['en', 'ru', 'zh']) {
   const data = JSON.parse(read(`locale/${locale}.json`))
   assert.equal(typeof data.meta?.title, 'string', `${locale} title`)
   assert.equal(typeof data.meta?.description, 'string', `${locale} description`)
@@ -70,8 +71,8 @@ assert.match(client, /sidebar\.footer\.action/)
 assert.equal(client.includes('sidebar.toggle.badge'), false, 'must not register sidebar.toggle.badge')
 assert.match(client, /settings\.general\.item/)
 assert.match(client, /settings\.general\.group\.updates\.item/)
-assert.match(client, /ctx\.locale\.register\(LOCALE_NS, \{ zh, en \}\)/)
-assert.equal(client.includes('const ru ='), false, 'must not register a Russian dictionary')
+assert.match(client, /ctx\.locale\.register\(LOCALE_NS, \{ zh, en, ru \}\)/)
+assert.match(client, /const ru = \{/)
 assert.match(client, /registry\.npmjs\.org\/@deepseek-ai%2fdsh\/latest/)
 assert.equal(client.includes('/dist-tags'), false, 'does not use the dist-tags endpoint')
 assert.match(client, /__DSH_BOOT__/)
@@ -153,6 +154,7 @@ try {
     'cordis.patch.yml',
     'icon.svg',
     'locale/en.json',
+    'locale/ru.json',
     'locale/zh.json',
     'README.md',
     'LICENSE',
