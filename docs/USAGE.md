@@ -16,6 +16,13 @@ Settings. In DSH 0.2.2 it is placed in the General preferences list from the
 legacy `settings.general.item` slot. The sidebar action is registered in
 `sidebar.footer.action`; the plugin never claims `sidebar.toggle.badge`.
 
+## Localization
+
+The plugin ships English and Chinese UI dictionaries. It follows the active
+DSH interface language: a Chinese interface uses Chinese, and every other
+interface language uses English. Date formatting follows the same selection.
+The plugin metadata resources are `locale/en.json` and `locale/zh.json`.
+
 The details dialog shows the same state, the npm link for
 `@deepseek-ai/dsh`, a **Check now** action, and the manual update command.
 

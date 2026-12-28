@@ -3,6 +3,10 @@
 A DeepSeek Harness Web UI bundle that indicates when a newer DSH release is
 available on npm's `latest` channel.
 
+Status: release candidate `0.1.0-rc.1`. The Web UI is localized in English and
+Chinese: it follows the DSH interface language and falls back to English for
+other interface languages.
+
 ## English
 
 The bundle adds an additive action to the sidebar footer and a **DSH updates**
@@ -41,6 +45,10 @@ The bundle declares its supported range in `package.json` under `engines.dsh`.
 боковой панели открывает окно с текущей и последней версиями, временем
 последней проверки, кнопкой **Проверить сейчас**, ссылкой на npm и
 инструкцией по ручному обновлению.
+
+Статус: кандидат в релизы `0.1.0-rc.1`. Интерфейс локализован на английский и
+китайский: выбирается язык интерфейса DSH, для остальных языков используется
+английский.
 
 В DSH 0.3 строка в настройках находится в группе **Version and updates**, а в
 DSH 0.2.2 — в списке общих параметров.
