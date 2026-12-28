@@ -3,10 +3,10 @@
 A DeepSeek Harness Web UI bundle that indicates when a newer DSH release is
 available on npm's `latest` channel.
 
-Status: release candidate `0.1.0-rc.2`. The Web UI is localized in English,
-Russian, and Chinese: it follows the DSH interface language, selects Chinese
-for a Chinese interface and Russian for a Russian interface, and falls back to
-English for other interface languages.
+Status: release candidate `0.1.0-rc.3`. The Web UI is localized in every
+language supported by DSH: English, Chinese, Japanese, Spanish, French,
+German, Russian, and Portuguese. It follows the DSH interface language and
+falls back to English for interface languages outside that set.
 
 ## Overview
 

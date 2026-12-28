@@ -37,10 +37,10 @@ npm run check
 - JavaScript syntax for the Host and Client entries.
 - Package, bundle, and Client manifests and their exported files.
 - The Cordis patch registers only this plugin.
-- Locale metadata is present for English, Russian, and Chinese; the Client
-  registers those three dictionaries and selects Chinese for a Chinese
-  interface, Russian for a Russian interface, and English for all other
-  interface languages.
+- Locale metadata is present for every language supported by DSH: English,
+  Chinese, Japanese, Spanish, French, German, Russian, and Portuguese; the
+  Client registers all eight dictionaries, selects the active interface
+  language, and falls back to English for other interface languages.
 - The icon is a valid bounded SVG without scripts or external references.
 - The Client registers `sidebar.footer.action` and never
   `sidebar.toggle.badge`.

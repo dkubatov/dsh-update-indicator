@@ -43,7 +43,7 @@ Create a local tarball without publishing:
 
 ```sh
 npm pack
-dsh plugin --profile <profile> add ./dsh-update-indicator-0.1.0-rc.2.tgz
+dsh plugin --profile <profile> add ./dsh-update-indicator-0.1.0-rc.3.tgz
 ```
 
 The package's `files` list includes the Host entry, Client entry, Cordis patch,

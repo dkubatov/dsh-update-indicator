@@ -365,27 +365,39 @@ test('details store returns an identity-stable snapshot for useSyncExternalStore
   assert.equal(store.getSnapshot(), second)
 })
 
-test('locale dictionaries have identical keys and include English, Russian, and Chinese copy', () => {
+test('locale dictionaries cover every DSH language with identical keys', () => {
   const enKeys = Object.keys(internals.en).sort()
-  assert.deepEqual(Object.keys(internals.zh).sort(), enKeys)
-  assert.deepEqual(Object.keys(internals.ru).sort(), enKeys)
+  assert.deepEqual([...internals.SUPPORTED_LOCALES].sort(), ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'])
+  for (const locale of internals.SUPPORTED_LOCALES) {
+    assert.deepEqual(Object.keys(internals[locale]).sort(), enKeys, `keys for ${locale}`)
+  }
   assert.match(internals.en['action.updateAvailable'], /Update available/)
   assert.match(internals.zh['action.updateAvailable'], /可用更新/)
+  assert.match(internals.ja['action.updateAvailable'], /更新があります/)
+  assert.match(internals.es['action.updateAvailable'], /Actualización disponible/)
+  assert.match(internals.fr['action.updateAvailable'], /Mise à jour disponible/)
+  assert.match(internals.de['action.updateAvailable'], /Update verfügbar/)
   assert.match(internals.ru['action.updateAvailable'], /обновление/i)
+  assert.match(internals.pt['action.updateAvailable'], /Atualização disponível/)
   assert.match(internals.en['dialog.guidance'], /never downloads/i)
   assert.match(internals.zh['dialog.guidance'], /不会下载/)
+  assert.match(internals.ja['dialog.guidance'], /再起動しません/)
+  assert.match(internals.es['dialog.guidance'], /nunca descarga/)
+  assert.match(internals.fr['dialog.guidance'], /ne télécharge/)
+  assert.match(internals.de['dialog.guidance'], /lädt nichts herunter/)
   assert.match(internals.ru['dialog.guidance'], /не скачивает/i)
+  assert.match(internals.pt['dialog.guidance'], /nunca baixa/)
 })
 
-test('plugin locale follows Chinese and Russian interface languages and defaults to English', () => {
-  assert.equal(internals.resolvePluginLocale('zh'), 'zh')
-  assert.equal(internals.resolvePluginLocale('zh-CN'), 'zh')
+test('plugin locale follows every DSH interface language and defaults to English', () => {
+  for (const locale of internals.SUPPORTED_LOCALES) {
+    assert.equal(internals.resolvePluginLocale(locale), locale)
+    assert.equal(internals.resolvePluginLocale(`${locale}-REGION`), locale)
+  }
   assert.equal(internals.resolvePluginLocale('ZH-Hans'), 'zh')
-  assert.equal(internals.resolvePluginLocale('ru'), 'ru')
-  assert.equal(internals.resolvePluginLocale('ru-RU'), 'ru')
-  assert.equal(internals.resolvePluginLocale('en'), 'en')
-  assert.equal(internals.resolvePluginLocale('en-US'), 'en')
-  assert.equal(internals.resolvePluginLocale('ja'), 'en')
+  assert.equal(internals.resolvePluginLocale('PT-br'), 'pt')
+  assert.equal(internals.resolvePluginLocale('it'), 'en')
+  assert.equal(internals.resolvePluginLocale('uk-UA'), 'en')
   assert.equal(internals.resolvePluginLocale(''), 'en')
   assert.equal(internals.resolvePluginLocale(undefined), 'en')
 })
