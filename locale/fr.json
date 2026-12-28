@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Indicateur de mise à jour DSH",
+    "description": "Affiche dans la barre latérale Web et dans Paramètres → Général lorsqu’une version plus récente de DSH est disponible sur npm latest. Vérifie uniquement npm latest, jamais le canal next, et ne télécharge, ne met à jour automatiquement ni ne redémarre DSH."
+  }
+}

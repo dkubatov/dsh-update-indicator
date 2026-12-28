@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 更新インジケーター",
+    "description": "npm latest に新しい DSH リリースがある場合、Web のサイドバーと「設定 → 一般」に表示します。npm latest のみを確認し、next チャネルは確認せず、ダウンロード、自動更新、DSH の再起動は行いません。"
+  }
+}

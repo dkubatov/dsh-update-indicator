@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH-Update-Indikator",
+    "description": "Zeigt in der Web-Seitenleiste und unter Einstellungen → Allgemein an, wenn npm latest eine neuere DSH-Version enthält. Prüft nur npm latest, niemals den next-Kanal, und lädt nichts herunter, aktualisiert nicht automatisch und startet DSH nicht neu."
+  }
+}

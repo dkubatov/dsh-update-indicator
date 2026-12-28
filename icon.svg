@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="DSH update indicator">
+  <rect width="64" height="64" rx="14" fill="#142b4a"/>
+  <circle cx="32" cy="32" r="19" fill="#1f4f82"/>
+  <path d="M32 19v25M32 19l-8 8M32 19l8 8" fill="none" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="19" r="6" fill="#f6b73c"/>
+</svg>

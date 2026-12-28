@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-update-indicator
+      name: dsh-update-indicator
+      config: {}

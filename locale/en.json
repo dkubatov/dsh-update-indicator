@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH update indicator",
+    "description": "Shows in the Web sidebar and in Settings → General when npm latest has a newer DSH release. It only checks npm latest, never the next channel, and never downloads, auto-updates, or restarts DSH."
+  }
+}
