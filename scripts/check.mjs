@@ -19,7 +19,7 @@ const exists = (path) => {
 const pkg = JSON.parse(read('package.json'))
 assert.equal(pkg.name, 'dsh-update-indicator')
 assert.equal(pkg.type, 'module')
-assert.equal(pkg.private, true)
+assert.notEqual(pkg.private, true)
 assert.equal(pkg.license, 'MIT')
 assert.equal(pkg.exports['.'], './index.js')
 assert.equal(pkg.exports['./client'], './client.js')
@@ -28,7 +28,7 @@ assert.equal(pkg.exports['./icon'], './icon.svg')
 assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml')
 assert.equal(pkg.dsh?.client?.platform, 'web')
 assert.equal(pkg.dsh?.client?.immediately, true)
-assert.equal(pkg.engines?.dsh, '^0.2.2-rc.5 || ^0.3.0-rc.4')
+assert.equal(pkg.engines?.dsh, '^0.2.2-rc.5 || ^0.3.0-rc.4 || ^0.4.0-rc.1')
 
 const requiredFiles = [
   'index.js',

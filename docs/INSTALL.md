@@ -1,7 +1,7 @@
 # Installation and rollback
 
-This bundle is a local, private npm package. It is not published to npm and
-must not be published as part of normal development. It needs no build step.
+This bundle is published as the public npm package `dsh-update-indicator`.
+It needs no build step.
 
 ## Requirements
 
@@ -9,6 +9,17 @@ must not be published as part of normal development. It needs no build step.
   `package.json`.
 - The local checkout of this repository, or a tarball produced with
   `npm pack`.
+
+## Install from npm
+
+Install the package into a DSH Web profile:
+
+```sh
+dsh plugin --profile <profile> add dsh-update-indicator
+```
+
+The package's `dsh` metadata registers the Web bundle when the profile is
+recomposed. Reload the page or restart DSH if the new entry is not visible.
 
 ## Install from a local directory
 
@@ -43,7 +54,7 @@ Create a local tarball without publishing:
 
 ```sh
 npm pack
-dsh plugin --profile <profile> add ./dsh-update-indicator-0.1.0-rc.3.tgz
+dsh plugin --profile <profile> add ./dsh-update-indicator-0.1.0-rc.4.tgz
 ```
 
 The package's `files` list includes the Host entry, Client entry, Cordis patch,

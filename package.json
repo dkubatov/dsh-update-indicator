@@ -1,10 +1,24 @@
 {
   "name": "dsh-update-indicator",
-  "version": "0.1.0-rc.3",
-  "private": true,
+  "version": "0.1.0-rc.4",
   "type": "module",
   "description": "A DSH Web UI indicator for newer releases on npm's latest channel.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dkubatov/dsh-update-indicator.git"
+  },
+  "homepage": "https://github.com/dkubatov/dsh-update-indicator#readme",
+  "bugs": {
+    "url": "https://github.com/dkubatov/dsh-update-indicator/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "plugin",
+    "updates"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -24,7 +38,7 @@
     "check": "node scripts/check.mjs"
   },
   "engines": {
-    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
