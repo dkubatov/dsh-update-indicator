@@ -75,7 +75,19 @@ assert.equal(client.includes('const ru ='), false, 'must not register a Russian 
 assert.match(client, /registry\.npmjs\.org\/@deepseek-ai%2fdsh\/latest/)
 assert.equal(client.includes('/dist-tags'), false, 'does not use the dist-tags endpoint')
 assert.match(client, /__DSH_BOOT__/)
-assert.match(client, /never downloads|не скачивает/i)
+assert.match(client, /never downloads/i)
+
+const documentationFiles = [
+  'README.md',
+  'AGENTS.md',
+  'docs/INSTALL.md',
+  'docs/USAGE.md',
+  'docs/CI.md',
+]
+for (const path of documentationFiles) {
+  assert.equal(/[\u0400-\u04FF]/.test(read(path)), false, `documentation is English: ${path}`)
+}
+assert.equal(/[\u0400-\u04FF]/.test(pkg.description), false, 'package description is English')
 
 for (const modulePath of ['client.js', 'index.js']) {
   execFileSync(process.execPath, ['--check', modulePath], { cwd: root, stdio: 'pipe' })

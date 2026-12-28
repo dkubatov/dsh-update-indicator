@@ -62,9 +62,9 @@ that profile with `dsh --profile <profile>` and check that
 
 Installing or removing a plugin may require reloading the page or restarting
 DSH so the profile recomposition is visible. If a restart is needed,
-**ТРЕБУЕТСЯ ПЕРЕЗАПУСК DSH**: restart the DSH Web process that owns the profile,
-not the machine. To verify, reload the page and inspect **Settings → General**
-and the sidebar footer. To roll back, use the removal steps below.
+**DSH RESTART REQUIRED**: restart the DSH Web process that owns the profile, not
+the machine. To verify, reload the page and inspect **Settings → General** and
+the sidebar footer. To roll back, use the removal steps below.
 
 ## Rollback
 

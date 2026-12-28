@@ -6,4 +6,4 @@ This repository is for the `dsh-update-indicator` DeepSeek Harness Web UI bundle
 - Never commit secrets, credentials, machine-specific absolute paths, or profile data.
 - Do not install into or modify a live DSH profile unless the user explicitly asks.
 - Do not publish to npm or create a GitHub Release without an explicit request.
-- If a change requires restarting DSH, state **ТРЕБУЕТСЯ ПЕРЕЗАПУСК DSH** and explain why, what to restart, and how to verify/roll back.
+- If a change requires restarting DSH, state **DSH RESTART REQUIRED** and explain why, what to restart, and how to verify/roll back.
