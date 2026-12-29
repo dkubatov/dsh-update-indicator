@@ -80,6 +80,7 @@ The following isolated results were observed with a disposable `DSH_HOME` and a
 | `0.2.2-rc.5` | `testweb022` | Plugin row present in `--dump-config`; boot HTML contained the `dsh-update-indicator` Client entry; served bundle returned HTTP 200 and passed `node --check`. |
 | `0.3.0-rc.4` | `testweb` | Plugin row present in `--dump-config`; boot HTML contained the `dsh-update-indicator` Client entry; served bundle returned HTTP 200 and passed `node --check`. |
 | `0.4.0-rc.1` | `testweb040` | Latest DSH profile composed the plugin row; boot HTML contained the `dsh-update-indicator` Client entry; served bundle returned HTTP 200 and passed `node --check`. |
+| `0.4.0-rc.2` | `currenttest` | Published npm `dsh-update-indicator@0.1.0-rc.4` installed into an isolated current DSH profile; plugin row composed, boot HTML contained the Client entry, served bundle returned HTTP 200 and passed `node --check`. |
 
 The live profile was not modified. Browser-based visual and rendered-slot
 verification were not performed because browser control was unavailable;

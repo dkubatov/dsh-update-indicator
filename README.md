@@ -43,6 +43,7 @@ Only versions actually loaded in an isolated DSH profile are listed here.
 | `0.2.2-rc.5` | Verified: isolated profile composed the plugin row and the boot page served the Client bundle (HTTP 200). |
 | `0.3.0-rc.4` | Verified: host config loaded, plugin row composed, and Client bundle served. |
 | `0.4.0-rc.1` | Verified: latest DSH profile composed the plugin row and served the Client bundle (HTTP 200). |
+| `0.4.0-rc.2` | Verified with the published npm package: DSH profile composed the plugin row and served the Client bundle (HTTP 200). |
 
 The bundle declares its supported range in `package.json` under `engines.dsh`.
 
